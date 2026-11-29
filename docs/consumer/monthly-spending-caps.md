@@ -50,5 +50,6 @@ If you need a higher limit mid-month, raise the cap in Settings and click **Save
 ## Related
 
 - [Using the API](using-the-api.md)
+- [Adding credits](adding-credits.md)
 - [Email notifications](../email-notifications.md)
 - [Overview](../index.md)
