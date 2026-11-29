@@ -23,7 +23,7 @@ Turn **Platform updates** off if you only want operational alerts (or turn every
 
 ## Low balance
 
-When **Low Balance Warning** is on, we check your available wallet balance about once an hour. If it is below the threshold you set, we email you so you can top up before requests start failing.
+When **Low Balance Warning** is on, we check your available wallet balance about once an hour. If it is below the threshold you set, we email you so you can [add credits](consumer/adding-credits.md) before requests start failing.
 
 1. Turn **Low Balance Warning** on.
 2. Enter an amount between **$1** and **$1000**.

@@ -2,7 +2,7 @@
 
 Flockadoo exposes an **OpenAI-compatible API** at `https://core.flockadoo.ai`. Use a **consumer API key** from **Usage** — not a provider flock key.
 
-You need at least **$1.00** available in your wallet. Requests below that return **402**.
+You need at least **$1.00** available in your wallet. Requests below that return **402**. To add to it, see [Adding credits](adding-credits.md).
 
 ## Create a consumer API key
 
