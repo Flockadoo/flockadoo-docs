@@ -8,7 +8,7 @@ Credits are the balance in your Flockadoo wallet, in US dollars. They pay for yo
 - **In US dollars.** A credit of $25 is $25 of balance, whatever currency you paid in.
 - **For use on Flockadoo.** Credits pay for inference and flock addresses. They cannot be moved to another account or exchanged for cash. Refunds are covered by the [Terms](https://flockadoo.ai/terms#payment).
 
-Credits you buy are spent before any earnings you have as a provider.
+Credits you buy are spent before any earnings you have as a provider. They can't be withdrawn. Only earnings can: see [Withdrawing earnings](../provider/withdrawing-earnings.md).
 
 ## Add credits
 

@@ -45,7 +45,7 @@ At **100%** you keep the payout and workers get nothing. At **0%** the whole pay
 
 ## Where it shows up
 
-The share is added to each person’s balance. Open **My Flocks**, then the **Earnings** tab. **Your balance** is that account balance (the same number **Withdraw** uses). **Earned today** on that page is income from flocks you **own**, and it is the flock total before the split. A worker who does not own a flock will not see their join income in **Earned today** there. It is still in **Your balance**.
+The share is added to each person’s balance. Open **My Flocks**, then the **Earnings** tab. **Balance** there is your whole wallet, including any credits you bought. What you can take out can be less: see [Withdrawing earnings](withdrawing-earnings.md). **Earned today** on that page is income from flocks you **own**, and it is the flock total before the split. A worker who does not own a flock will not see their join income in **Earned today** there. It is still in **Balance**.
 
 Open the flock from **My Flocks** for the per-flock **Earnings** tab:
 
@@ -62,6 +62,7 @@ Prices buyers pay are still the prices on the flock **Models** tab. Commission d
 
 ## Related
 
+- [Withdrawing earnings](withdrawing-earnings.md)
 - [Team Flocks](team-flocks.md)
 - [Inviting nodes](inviting-nodes.md)
 - [Joining a flock](joining-a-flock.md)

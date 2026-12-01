@@ -37,6 +37,7 @@ nav = [
     { "Inviting nodes" = "provider/inviting-nodes.md" },
     { "Joining a flock" = "provider/joining-a-flock.md" },
     { "Flock earnings" = "provider/flock-earnings.md" },
+    { "Withdrawing earnings" = "provider/withdrawing-earnings.md" },
     { "Flock addresses" = "provider/flock-addresses.md" },
     { "Engine checks" = "provider/flock-checks.md" },
   ] },

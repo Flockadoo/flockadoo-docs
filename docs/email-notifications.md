@@ -45,6 +45,12 @@ If a flock stops reporting as healthy (for example it goes offline or misses hea
 
 This is meant for flocks that should be running but are no longer available to receive work. A paused flock does not trigger an outage email.
 
+## Payouts ready
+
+If you set up payouts, we email you the first time they are ready. The email links to **Payouts** in the dashboard. It is sent once, and only to a **verified** account email. It is separate from the toggles above, and you can't turn it off. If something holds it back for more than a day, such as withdrawals being off or your payouts being on hold, it isn't sent. **Payouts** always shows whether you can withdraw.
+
+See [Withdrawing earnings](provider/withdrawing-earnings.md).
+
 ## Flock join
 
 Join mail is separate from the toggles above. You cannot turn it off on **Notifications**. It is sent only when a join actually happens, and only to a **verified** account email. The join code is never in the email.
