@@ -19,6 +19,9 @@ On first login you see **Welcome Onboard!** and **Please, choose your role:**
 
 Choose **Provider** (or **I want both**). You can switch between **Provider** and **Consumer** later in the dashboard sidebar.
 
+!!! info
+    You don't need a Stripe account to earn. You set one up only when you first withdraw. Payouts are available in the US, the UK, the EEA, Canada and Switzerland. Global payouts are coming soon. See [Withdrawing earnings](../provider/withdrawing-earnings.md).
+
 ## Deploy a flock
 
 1. Open **My Flocks** under **Inference**.
