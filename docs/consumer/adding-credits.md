@@ -12,12 +12,12 @@ Credits you buy are spent before any earnings you have as a provider. They can't
 
 ## Add credits
 
-1. Open **Billing & credits** in the dashboard.
+1. Open **Wallet** in the dashboard.
 2. Click **Add credits**.
 3. Choose **$10**, **$25**, **$50** or **$100**, or type your own amount in dollars and cents.
 4. Check the **Credit**, **Fee** and **Total**, and click **Pay**.
 5. Stripe's checkout page opens. Pay with one of the methods it offers, such as a card, Apple Pay, Google Pay or Link.
-6. Stripe sends you back to **Billing & credits**. When Stripe confirms the payment, the page says **Payment received** and your balance goes up. This usually takes a few seconds.
+6. Stripe sends you back to **Wallet**. When Stripe confirms the payment, the page says **Payment received** and your balance goes up. This usually takes a few seconds.
 
 The dialog tells you when an amount is below the smallest or above the largest top-up. If it says **Top-ups are not available yet.**, adding credits is not turned on yet.
 
@@ -47,16 +47,19 @@ Clicking **Pay** again in the same dialog opens the same checkout page, so you c
 
 ## Your history
 
-**History**, on **Billing & credits**, lists every change to your credits, newest first.
+**Wallet** shows your balance, and above it a bar of what is in it: credits you bought, and any earnings. Below are what you made, spent, added and withdrawn this month, last month or this year, and **History**, every change, newest first. You can show only one kind.
 
-| Description | What it is |
+| Line | What it is |
 |---|---|
-| **Credit top-up** | Credits you bought |
-| **Refund** | Credits removed because a payment was refunded |
+| **Credits added** | Credits you bought, with the top-up fee you paid by card |
+| **Requests you made** | What your requests cost that day, and how many there were |
+| **Flock address bought** | A flock address you bought |
+| **Top-up refunded** | Credits removed because a payment was refunded |
 | **Refund reversed** | A refund that failed, so the credits came back |
-| **Dispute** | Credits removed because the payment was disputed with your bank |
+| **Payment disputed** | Credits removed because the payment was disputed with your bank |
 | **Dispute reversed** | A dispute decided in Flockadoo's favour, so the credits came back |
-| **Flock address** | A flock address you bought |
+
+If you are also a provider, the same wallet shows your earnings and withdrawals: see [Withdrawing earnings](../provider/withdrawing-earnings.md).
 
 ## Refunds and disputes
 
