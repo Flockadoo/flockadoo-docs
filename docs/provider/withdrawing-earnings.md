@@ -51,30 +51,39 @@ We also [email you](../email-notifications.md#payouts-ready) the first time your
 
 1. Open **Payouts**.
 2. Enter an amount, or click **Minimum** or **Withdraw all**. **Withdraw all** is never more than you can still withdraw today.
-3. Check **You withdraw**, **Left available** and **Left of today's limit (UTC)**.
+3. Check **You withdraw**, the **Fees** and **You'll receive**, then **Left available** and **Left of today's limit (UTC)**.
 4. Click **Confirm withdrawal**.
 
 The amount leaves your wallet straight away.
+
+## Fees
+
+The fees for paying you out come out of the withdrawal. Before you confirm, the page shows each fee, the total, and what you'll receive. **Confirm withdrawal** works only once they are shown.
+
+If the fees change before you confirm, the page says **The fees have changed**, shows the new ones, and asks you to confirm again. Nothing was taken the first time.
+
+If a withdrawal isn't sent, it comes back to your wallet in full, fees included.
 
 !!! warning
     If the page says **We couldn't confirm this withdrawal, and it may have been made**, stay on the page and confirm the **same amount** again. It can't be taken twice. If you have already left or reloaded the page, or changed the amount, look under **Withdrawals** before you try again. Otherwise you could make a second withdrawal.
 
 ## After you withdraw
 
-**A withdrawal is complete when it reaches your Stripe account.** Stripe then pays your bank on its own schedule. If your bank account is in another currency, Stripe converts the money. The time that takes, and the rate, are Stripe's.
+**A withdrawal reaches your Stripe account first. We then pay it into your bank**, as one bank payout for that withdrawal. If your bank account is in another currency, Stripe converts the money. The time that takes, and the rate, are Stripe's.
 
 **Withdrawals** on the **Payouts** page lists your latest withdrawals:
 
 | Status | What it means |
 | --- | --- |
 | **Processing** | Stripe hasn't confirmed it yet. Most are sent within a minute; if something needs checking, it can take longer. You don't need to withdraw again. |
-| **Sent** | It reached your Stripe account. |
+| **Sent** | It reached your Stripe account. The line then says **On its way to your bank**, then **Paid to your bank**. It also shows any fees it paid. |
+| **Bank payout failed** | It reached your Stripe account, but your bank didn't take it. The line gives Stripe's reason. See [A bank payout failed](#a-bank-payout-failed). |
 | **Returned** | The money is back in your wallet. The line says whether it was not sent, was cancelled, or was returned after it was sent. |
 | **Partly returned** | It was sent, and part of it came back. The line says how much. |
 
 Returned money repays a balance below zero first.
 
-**Bank payouts**, below your withdrawals, is Stripe's list of what it has paid into your bank. One bank payout can include several withdrawals, so the amounts may not match one to one.
+**Bank payouts**, below your withdrawals, is Stripe's list of what it has paid into your bank. Each withdrawal has its own bank payout, in your bank's currency, so its amount can differ from the withdrawal's. Withdrawals from before December 2026 could share one.
 
 ### Change your bank account
 
@@ -82,7 +91,10 @@ Click **Open the Express Dashboard** on the **Payouts** page. It opens Stripe's 
 
 ### A bank payout failed
 
-This usually means that something is wrong with the bank account. The money is in your Stripe account, so your Flockadoo balance doesn't change. Update your bank account in the notice Stripe shows on the **Payouts** page, or in the Express Dashboard. Stripe can then pay you again.
+This usually means that something is wrong with the bank account. The money is in your Stripe account, so your Flockadoo balance doesn't change, and nothing is paid again on its own.
+
+1. Update your bank account in the notice Stripe shows on the **Payouts** page, or in the Express Dashboard.
+2. Under **Withdrawals**, click **Try again** on the withdrawal. The same amount is paid into your bank again.
 
 ## If you can't withdraw
 
@@ -96,6 +108,8 @@ This usually means that something is wrong with the bank account. The money is i
 | **Stripe needs more details before you can withdraw.** | Fill in Stripe's form on the **Payouts** page. |
 | **Payout setup isn't available yet.** | Setting up payouts isn't turned on yet. You keep earning. |
 | **The minimum is …** or **You have … left today.** | The amount is below the minimum, or above what you can still withdraw today. |
+| **The fees would take all of it.** | Withdraw a larger amount. |
+| **We couldn't work out the fees.** | Try again in a moment. You can't confirm until the fees are shown. |
 
 ## Related
 
