@@ -1,6 +1,6 @@
 # Withdrawing earnings
 
-Your flock earnings go into your Flockadoo wallet, in US dollars. You can withdraw them to your bank account through Stripe, from **Payouts** in the dashboard.
+Your flock earnings go into your Flockadoo wallet, in US dollars. You can withdraw them to your bank account through Stripe: open **Wallet** in the dashboard and click **Withdraw**, which opens the **Payouts** page. **Wallet** also shows what you have made and spent, and each day's earnings in **History**.
 
 ## You can earn without Stripe
 
@@ -34,7 +34,7 @@ Withdrawals are in whole cents. There is a minimum for each withdrawal and a lim
 
 You do this once, the first time you withdraw.
 
-1. Open **Payouts** in the dashboard.
+1. Open **Wallet** in the dashboard, and click **Withdraw**. The **Payouts** page opens.
 2. Click **Withdraw**.
 3. Under **Payout country**, choose where you live and bank. Click **Continue**.
 4. Under **Your details**, fill in Stripe's form. Stripe asks for your details, sometimes for documents, and for your bank account. It opens its own window for you to sign in, so allow pop-ups. The form can take up to a minute to load.
@@ -49,7 +49,7 @@ We also [email you](../email-notifications.md#payouts-ready) the first time your
 
 ## Withdraw
 
-1. Open **Payouts**.
+1. Open **Wallet** and click **Withdraw**.
 2. Enter an amount, or click **Minimum** or **Withdraw all**. **Withdraw all** is never more than you can still withdraw today.
 3. Check **You withdraw**, the **Fees** and **You'll receive**, then **Left available** and **Left of today's limit (UTC)**.
 4. Click **Confirm withdrawal**.
