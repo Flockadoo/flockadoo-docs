@@ -32,7 +32,7 @@ Open **My Flocks** (under **Inference**), select the flock, and open **Nodes**.
 - **vLLM version** — optional, and **0.30.0** or newer; an older release is refused. Setup installs this release on every Linux machine, with its own Python 3.12 through uv, so machines on different Linux releases can join the same flock. The NVIDIA driver on each machine is the only host requirement. Leave it empty and the master's setup writes the release it installed. Workers then install that release. A machine that already has another release asks before it reinstalls. Workers install the pinned release without that question. A worker that runs setup before the master has reported a release stops and tells you to run the master first. Changing the pin does not reinstall a machine that already finished setup. Run setup again on that machine.
 - **Commission** — your cut of each payout. See [Flock earnings](flock-earnings.md).
 
-**Explore** → **GPU flocks** lists Team Flocks as cards. Open a flock to see the model, the GPU on the master, the vLLM version, the VRAM minimum, open slots (for example `1/2`), and your commission. People request an invite on that page, not on the list. Share the page link so someone can read the requirements before they ask to join.
+**Explore** → **Join a flock** lists Team Flocks grouped by the model they run, one row per flock. Open a flock to see the model, the GPU on the master, the vLLM version, the VRAM minimum, the open nodes (for example `1 of 2 open`), your commission and how the rest is split. People request an invite on that page, not on the list. Share the page link so someone can read the requirements before they ask to join.
 
 ## GPUs across nodes
 
@@ -90,7 +90,7 @@ If setup stops with `winglinkd did not answer`, read `~/.local/state/flockadoo/l
 Start the master first. Once it is up, workers have **60 minutes** to join. vLLM waits that long for the last worker. Every machine uses the OS and engine shown on the flock page. Do this:
 
 1. Deploy the flock and save the intended model and VRAM per node on **Nodes**. That sets how many machines the model needs.
-2. Copy the flock link from **Nodes** and send it to the people you want. They can also find it under **Explore** → **GPU flocks**.
+2. Copy the flock link from **Nodes** and send it to the people you want. They can also find it under **Explore** → **Join a flock**.
 3. They open that page and click **Request invite**. You accept on **Nodes**. They run setup with the join code.
 4. Setup does not start the engine. It prints the command for that machine. The command uses the full path to the engine, so you do not have to activate a virtual environment first. **Copy vLLM command** on **Nodes** is different: it starts with `vllm`. If the shell says `vllm: command not found`, setup installed it in `~/.venv-vllm`. Activate that folder, or replace `vllm` with `~/.venv-vllm/bin/vllm`.
 5. Run the command on the **master** first. Wait until it is up and waiting for the other machines.

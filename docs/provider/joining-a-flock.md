@@ -18,9 +18,9 @@ This is not a second login. Flockadoo still emails your account address.
 
 ## Ask to join
 
-1. Open the flock link the owner sent you, or go to **Explore** → **GPU flocks** and open a card.
+1. Open the flock link the owner sent you, or go to **Explore** → **Join a flock** and click **Open** on a flock. Flocks are grouped by the model they run.
 2. The list is only Team Flocks. It is not **My Flocks** under **Inference** (those are flocks you own or already joined).
-3. On the flock page, read the model, OS, engine, GPU on the master, vLLM version, VRAM minimum, open slots (for example `1/2`), and the owner’s commission. Every machine uses the OS and engine shown on that page. Matching that GPU is what Flockadoo tests. A different GPU may work, but we have not tested it. See [GPUs across nodes](team-flocks.md#gpus-across-nodes).
+3. On the flock page, read the model, OS, engine, GPU on the master, vLLM version, VRAM minimum, open nodes (for example `1 of 2 open`), and the owner’s commission. Every machine uses the OS and engine shown on that page. Matching that GPU is what Flockadoo tests. A different GPU may work, but we have not tested it. See [GPUs across nodes](team-flocks.md#gpus-across-nodes).
 4. Click **Request invite**. The list itself has no invite button.
 
 You and the owner each get an email. The email does not include a join code. On the flock page the button changes to **Cancel request**.
@@ -37,7 +37,7 @@ You cannot request to join a flock you own.
 | Accepted | **Show join code** and **Cancel invite** on the flock page | Tells you to open that flock page. The code is not in the email. |
 | Rejected | **Request invite** again | The owner declined. |
 
-**Show join code** displays the code **once**. Copy it. A second visit does not show it.
+**Show join code** displays the code **once**. Click **Copy** next to it. A second visit does not show it.
 
 **Cancel invite** withdraws an accepted code that setup has not used yet. You can **Request invite** again.
 
