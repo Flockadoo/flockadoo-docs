@@ -12,7 +12,7 @@ A **Team Flock** flock can split it. You set a **commission** on the **Nodes** t
 4. Under **Commission**, enter a percent from 0 to 100.
 5. Click **Save commission**.
 
-People see this percent on the flock page (**Explore** → **GPU flocks**, then the flock) before they request an invite.
+People see this percent on the flock page (**Explore** → **Join a flock**, then the flock) before they request an invite.
 
 If you never save a commission, or no worker is **In the flock** yet, you keep the whole payout.
 
