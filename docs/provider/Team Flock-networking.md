@@ -22,7 +22,7 @@ Only members of this flock. Other Flockadoo flocks cannot see you. Buyers do not
 
     On a Team Flock, vLLM listens on **8000** and llama.cpp listens on **8081**. Leave `--port` alone. Those two, plus a few other ports in the table below, are how the machines find each other. Pick a different port and the engine stays home on this machine.
 
-Setup and **Copy vLLM command** already use those ports. Change them and the other machines walk right past you. These are not the droids you are looking for. 
+Setup and **Copy vLLM command** already use those ports. Change them and the other machines cannot find the engine.
 
 
 | Traffic | Why it is open |
@@ -35,7 +35,7 @@ Setup and **Copy vLLM command** already use those ports. Change them and the oth
 
 ## What stays closed
 
-Everythong else should remain closed.
+Every other port between the machines in the flock is closed.
 
 ## What is still on you
 
@@ -46,6 +46,8 @@ Everythong else should remain closed.
 This is not a host firewall for your public network card.
 
 Flockadoo does not scan your machine. It does not give buyers or other flocks a path in. It does not replace `ufw` or iptables on the public interface.
+
+You are responsible for securing your machine, and Flockadoo is not responsible for what another member of your flock does through the flock network. See [The flock network in the Terms of Service](https://flockadoo.ai/terms#providers).
 
 ## Leave or delete
 

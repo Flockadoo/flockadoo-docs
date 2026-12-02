@@ -81,7 +81,7 @@ Setup does not start the engine. It prints the command for your machine and save
 
 Do not run that command until the owner says the master is up. You have **60 minutes** from then to join. If you are late, the engines stop and the owner starts the master again.
 
-On a Team Flock, vLLM must listen on **8000** and llama.cpp must listen on **8081**. Do not change `--port`. Other machines in the flock can reach only those ports. A different port stays on this machine. Keep the port the printed command already has. See [Team Flock networking](Team Flock-networking.md).
+On a Team Flock, vLLM must listen on **8000** and llama.cpp must listen on **8081**. Do not change `--port`. The other machines in the flock find the engine on those ports. An engine on a different port stays on this machine. The flock network also opens a few other ports between the machines. Keep the port the printed command already has. See [Team Flock networking](Team Flock-networking.md).
 
 After the command is running, start the client:
 
