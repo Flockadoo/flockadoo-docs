@@ -62,7 +62,7 @@ While it joins, the wizard prints **Downloading winglink**, **Starting winglink*
 
 A worker does not serve HTTP. Its engine joins the master. Only the master answers `/v1/models` and takes inference.
 
-On a Team Flock, vLLM must listen on **8000** and llama.cpp must listen on **8081**. Do not change `--port`. Other machines in the flock can reach only those ports. A different port stays on this machine. See [Team Flock networking](Team Flock-networking.md).
+On a Team Flock, vLLM must listen on **8000** and llama.cpp must listen on **8081**. Do not change `--port`. The other machines in the flock find the engine on those ports. An engine on a different port stays on this machine. The flock network also opens a few other ports between the machines; see [Team Flock networking](Team Flock-networking.md).
 
 The master has to finish setup before workers can be useful. On **Nodes**, a machine stays **Waiting to join** until that setup completes. **Test flock** stays off until the master is healthy.
 
