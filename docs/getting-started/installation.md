@@ -80,6 +80,8 @@ On Windows, start from **Start Menu → Flockadoo → Flockadoo Client**, or run
 
 The official image is **flockadoo/flockadoo** on Docker Hub.
 
+The container writes its config from the environment only when it has none; a config that exists (a mounted one, say) is kept. To apply changed variables to a kept config, delete it.
+
 If the client runs in Docker but the LLM engine runs on the host, set `LLM_URL` so the container can reach the host (for example `http://host.docker.internal:8000`). The engine on the host must listen on `0.0.0.0`, not only loopback.
 
 The client listens on **127.0.0.1** inside the container. Flockadoo reaches you through the outbound connection the client opens — you do not need to publish port 8080. To open the [local status dashboard](../provider-client/rest-api.md) from the host, set **server.host** to `0.0.0.0` and publish the port to loopback (for example `-p 127.0.0.1:8080:8080`). See [Configuration](../provider-client/configuration.md).
