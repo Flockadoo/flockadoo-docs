@@ -15,7 +15,7 @@ You can turn the cap off at any time with the same toggle. Your saved amount sta
 
 We track spend **per API key**, not across your whole account.
 
-Each time a request finishes and you are charged, that cost is added to the key’s total for the current month. The Settings tab shows how much that key has used so far, for example **$42.00 / $100.00 spent this month**.
+Each time a request finishes and you are charged, that cost is added to the key’s total for the current month. A request that is still running counts too, at the most it could cost (what it [holds](using-the-api.md#what-a-request-holds)), until it is charged. The Settings tab shows how much that key has used so far, for example **$42.00 / $100.00 spent this month**.
 
 The month resets on the **first day of each calendar month** (UTC). After that, counting starts again from zero for that key.
 
@@ -25,7 +25,7 @@ When a key has used its full monthly limit, **new requests with that key are blo
 
 Requests that are **already in progress** are allowed to finish. The cap stops new usage; it does not cut off a response that has already started.
 
-Because of that, if many requests are sent at the same time right as you approach the limit, your total for the month might end up **slightly above** the cap. Once those finish, further requests with that key will be blocked until the next month (or until you raise the cap).
+Requests that are running count against the cap, so sending many at once cannot get them all in under it. A request that starts just under the cap can still take your total for the month **slightly above** it, by at most that request's own cost. After that, further requests with that key are blocked until the next month (or until you raise the cap).
 
 ## Things to keep in mind
 
@@ -35,7 +35,7 @@ Because of that, if many requests are sent at the same time right as you approac
 
 **Uncapped keys are unchanged.** Keys with the cap turned off behave as before; only keys with the cap enabled are limited.
 
-**Spending charts match the cap.** The usage and spending views for a key use the same monthly totals as the cap, so what you see on the dashboard is what we use for enforcement.
+**The Settings tab matches the cap.** The "spent this month" figure next to your cap is the same total we check, running requests included. The spending charts show what you have been charged.
 
 ## Example
 
