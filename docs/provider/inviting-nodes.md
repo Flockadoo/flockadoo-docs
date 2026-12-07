@@ -38,7 +38,7 @@ They can **Cancel request** while it is still pending. Then it disappears from *
 
 The join code works **once**. After setup uses it, that code cannot be used again.
 
-When enough machines are in, start the master first. Once it is up, tell the workers. They have **60 minutes** to join. See [Start the master first](team-flocks.md#start-the-master-first). Copy the flock link on **Nodes** and send that page before they request an invite, so they can read the model, the GPU on the master, and the VRAM first. Same GPU on every machine is what Flockadoo tests. See [GPUs across nodes](team-flocks.md#gpus-across-nodes).
+When enough machines are in, start the master first. Once it is up, tell the workers. They have **60 minutes** to join, unless you give them longer. See [Start the master first](team-flocks.md#start-the-master-first) and [Give workers longer to join](team-flocks.md#give-workers-longer-to-join). Copy the flock link on **Nodes** and send that page before they request an invite, so they can read the model, the GPU on the master, and the VRAM first. Same GPU on every machine is what Flockadoo tests. See [GPUs across nodes](team-flocks.md#gpus-across-nodes).
 
 **Invited** lists people you accepted who have not finished setup. It shows the same contact as the request. It does not show the code.
 

@@ -94,10 +94,25 @@ Start the master first. Once it is up, workers have **60 minutes** to join. vLLM
 3. They open that page and click **Request invite**. You accept on **Nodes**. They run setup with the join code.
 4. Setup does not start the engine. It prints the command for that machine. The command uses the full path to the engine, so you do not have to activate a virtual environment first. **Copy vLLM command** on **Nodes** is different: it starts with `vllm`. If the shell says `vllm: command not found`, setup installed it in `~/.venv-vllm`. Activate that folder, or replace `vllm` with `~/.venv-vllm/bin/vllm`.
 5. Run the command on the **master** first. Wait until it is up and waiting for the other machines.
-6. Each worker then runs the command setup printed for them. They have **60 minutes** from when the master is up.
+6. Each worker then runs the command setup printed for them. They have **60 minutes** from when the master is up. To give them longer, see [Give workers longer to join](#give-workers-longer-to-join).
 7. Then each person starts the client (`flockadoo`). If the engine is not running, the client prints the command again. It does not start the engine for you.
 
 If a worker misses that window, the engines stop. Start the master again, then the workers. The **2 hour** wait during setup is only the first model download. It is not this 60 minute window.
+
+### Give workers longer to join
+
+The 60 minutes is the `--distributed-timeout-seconds 3600` flag in the vLLM command. Setup prints it, and **Copy vLLM command** on **Nodes** includes it. The value is in seconds.
+
+To give workers longer, change that number in the command on **every** machine in the flock, the master and each worker, before you start them. Use the same number everywhere. For example, 12 hours:
+
+```
+--distributed-timeout-seconds 43200
+```
+
+Setup and the client always print the default. Change the number each time you start vLLM.
+
+!!! warning
+    vLLM uses the same number for how long a machine waits for the others while the flock is serving. If a worker crashes or loses its connection, the master can sit stuck for up to that long before it gives up. A bigger number gives workers longer to join. It also leaves a broken flock stuck for longer. If the flock stops answering, stop vLLM on every machine and start again, master first.
 
 If vLLM crashes on any machine, stop it on every machine in the flock and start again in that order. See [vLLM crashes at startup with "Could not find nvcc"](../provider-client/faq.md#vllm-crashes-at-startup-with-could-not-find-nvcc).
 
