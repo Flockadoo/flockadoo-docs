@@ -113,7 +113,7 @@ You can take your machine out of a flock at any time. You do not need the owner.
 The command:
 
 - tells Flockadoo this machine has left. The flock's **Nodes** page no longer lists it, and it stops earning from that flock.
-- removes the flock's settings from `~/.config/flockadoo/config.yaml`: the node token, the flock role, the saved engine command and the spent join code.
+- removes the flock's settings from `~/.config/flockadoo/config.yaml`: the node token, the flock role, the engine command and model commit the flock set, and the spent join code.
 - logs this machine out of the private network and stops `winglinkd`.
 
 It then prints:
@@ -125,6 +125,8 @@ To serve on your own, run: flockadoo setup --api-key <your provider API key>
 ```
 
 Stop the flock's vLLM on this machine if it is still running. It uses the GPU and is no use outside the flock.
+
+If Winglink does not stop, the command prints `Winglink did not stop` and the two commands to run yourself. You have still left the flock.
 
 If Flockadoo cannot be reached, nothing changes on your machine. Run the command again later. If the owner already removed you, the command still cleans up your machine.
 
