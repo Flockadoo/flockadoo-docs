@@ -100,6 +100,30 @@ vLLM did not start: it asks for 112.11 GiB (0.92 of the 121.86 GiB on cuda:0) an
 - **Dedicated GPU:** another program is using GPU memory. Check `nvidia-smi`, and close it.
 - **GB10:** from client 0.48.0, the client gives vLLM a share that fits the free memory. If you still see this, check that `engine_args` in your config does not set its own `--gpu-memory-utilization`. The client keeps a value you set.
 
+### "Free memory on device cuda:0 … is less than desired GPU memory utilization"
+
+You see this in the terminal where you started vLLM for a Team Flock. For example:
+
+```
+ValueError: Free memory on device cuda:0 (99.46/121.86 GiB) on startup is less than desired GPU memory utilization (0.92, 112.11 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.
+```
+
+The model fits. vLLM asks for a share of the machine's total memory before it loads anything, 0.92 unless the command says otherwise, and that much is not free. On a DGX Spark (GB10) the desktop, browsers and other programs use the same memory, so 0.92 is rarely free.
+
+To start it:
+
+1. **Lower the share in the command.** Add `--gpu-memory-utilization` with a value below *free ÷ total*, less a few GiB for the system. In the example, 99.46 of 121.86 GiB is free, about 0.81, so use `0.78`:
+
+    ```bash
+    vllm serve … --gpu-memory-utilization 0.78
+    ```
+
+    Each machine in the flock can use its own value. The flock runs with the smallest machine's room for requests, so a much lower value on one machine means fewer requests at once for the whole flock.
+
+2. **Or free memory.** Close programs you do not need, and stop leftover vLLM engine processes (see ["A vLLM engine process with no API server is holding memory"](#a-vllm-engine-process-with-no-api-server-is-holding-memory)). `free -g` shows what is in use.
+
+From client 0.50.4, the command that setup and the client print already has a share that fits the memory free when it is printed. If you see this error with that command, memory was used between printing and starting: run `flockadoo` again for a fresh command, or lower the value yourself.
+
 ### "vLLM ran out of memory on this Mac's GPU"
 
 vLLM Metal ran out of memory while it loaded the model. The CPU, macOS and every app share the Mac's memory. Close other apps, stop leftover vLLM engine processes, or choose a smaller model.
@@ -131,6 +155,7 @@ vLLM's default asks for 0.92 of the total memory. With a desktop running, that m
 - **The share can change between starts.** A smaller share means room for fewer requests at once. If it drops by more than 0.05, the client lowers its concurrency limit and benchmarks again.
 - **To fix the share yourself,** put `--gpu-memory-utilization` in `engine_args`. The line then says **set in the engine command**.
 - **No line** on a dedicated GPU, a Mac, or llama.cpp: those start as before.
+- **On a Team Flock** you start vLLM yourself, so there is no line. From client 0.50.4 the share is in the command setup and the client print.
 
 ### What does unified memory mean on the dashboard?
 

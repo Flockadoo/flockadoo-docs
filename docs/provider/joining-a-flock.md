@@ -83,6 +83,8 @@ Do not run that command until the owner says the master is up. You have **60 min
 
 On a Team Flock, vLLM must listen on **8000** and llama.cpp must listen on **8081**. Do not change `--port`. The other machines in the flock find the engine on those ports. An engine on a different port stays on this machine. The flock network also opens a few other ports between the machines. Keep the port the printed command already has. See [Team Flock networking](Team Flock-networking.md).
 
+If vLLM stops with "less than desired GPU memory utilization", lower `--gpu-memory-utilization` in the command. See [the FAQ](../provider-client/faq.md#free-memory-on-device-cuda0-is-less-than-desired-gpu-memory-utilization).
+
 After the command is running, start the client:
 
 ```bash
