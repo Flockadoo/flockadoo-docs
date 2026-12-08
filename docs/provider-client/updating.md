@@ -30,6 +30,10 @@ A release stays accepted for **90 days after the next release is published**.
 
 `flockadoo update` downloads the zip for your system from the current Flockadoo release, checks it against `checksums.txt`, and replaces the binary on disk. It refuses to run while the client is still running, so stop it first.
 
+If the client is installed in a folder only root can write, such as `/usr/local/bin`, the update stops with `run: sudo flockadoo update`. Run it with `sudo`. It still reads your own `~/.config/flockadoo/config.yaml`, so it asks the same Flockadoo server as the client.
+
+If Flockadoo does not answer within 30 seconds, the update stops with `did not answer within 30s; try again later`.
+
 On Windows the previous `.exe` is renamed to `flockadoo.exe.old` and removed the next time the new client starts.
 
 ## Docker
