@@ -92,7 +92,7 @@ Start the master first. Once it is up, workers have **60 minutes** to join. vLLM
 1. Deploy the flock and save the intended model and VRAM per node on **Nodes**. That sets how many machines the model needs.
 2. Copy the flock link from **Nodes** and send it to the people you want. They can also find it under **Explore** → **Join a flock**.
 3. They open that page and click **Request invite**. You accept on **Nodes**. They run setup with the join code.
-4. Setup does not start the engine. It prints the command for that machine. The command uses the full path to the engine, so you do not have to activate a virtual environment first. **Copy vLLM command** on **Nodes** is different: it starts with `vllm`. If the shell says `vllm: command not found`, setup installed it in `~/.venv-vllm`. Activate that folder, or replace `vllm` with `~/.venv-vllm/bin/vllm`.
+4. Setup does not start the engine. It prints the command for that machine. The command uses the full path to the engine, so you do not have to activate a virtual environment first. To see it again, run `flockadoo` on that machine.
 5. Run the command on the **master** first. Wait until it is up and waiting for the other machines.
 6. Each worker then runs the command setup printed for them. They have **60 minutes** from when the master is up. To give them longer, see [Give workers longer to join](#give-workers-longer-to-join).
 7. Then each person starts the client (`flockadoo`). If the engine is not running, the client prints the command again. It does not start the engine for you.
@@ -101,7 +101,7 @@ If a worker misses that window, the engines stop. Start the master again, then t
 
 ### Give workers longer to join
 
-The 60 minutes is the `--distributed-timeout-seconds 3600` flag in the vLLM command. Setup prints it, and **Copy vLLM command** on **Nodes** includes it. The value is in seconds.
+The 60 minutes is the `--distributed-timeout-seconds 3600` flag in the vLLM command. The command setup prints includes it. The value is in seconds.
 
 To give workers longer, change that number in the command on **every** machine in the flock, the master and each worker, before you start them. Use the same number everywhere. For example, 12 hours:
 
