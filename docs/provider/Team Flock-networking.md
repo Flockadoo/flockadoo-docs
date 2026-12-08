@@ -51,7 +51,7 @@ You are responsible for securing your machine, and Flockadoo is not responsible 
 
 ## Leave or delete
 
-Leaving the flock, or [deleting it](deleting-flocks.md), drops that machine from the private network. Stop the client on the machine too.
+Leaving the flock, or [deleting it](deleting-flocks.md), drops that machine from the private network. Stop the client on the machine too. On a worker, `flockadoo flock leave` also stops Winglink. See [Leave a flock](joining-a-flock.md#leave-a-flock).
 
 ## Related
 

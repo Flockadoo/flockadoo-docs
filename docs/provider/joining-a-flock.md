@@ -43,7 +43,7 @@ You cannot request to join a flock you own.
 
 If you close the page before you copy the code, ask the owner for a **New code**. That replaces the old one. The new code shows once for the owner and once for you under **Show join code**. The old code stops working.
 
-After setup has used the code, this flock shows **In this flock**. Only the owner can remove you. You can request again after that.
+After setup has used the code, this flock shows **In this flock**. To take your machine out, see [Leave a flock](#leave-a-flock).
 
 ## Run setup
 
@@ -59,7 +59,7 @@ Setup prints **Joining flock** and the model name. It does not ask you to pick a
 
 If the owner has not saved an intended model, setup stops with `flock … has no model set. Choose one in the dashboard, then re-run setup`.
 
-The code is spent when this machine enrolls, not when the engine is healthy. Setup saves that result on this machine. Running setup again prints `This machine is already in the flock.` and does not ask for a code.
+The code is spent when this machine enrolls, not when the engine is healthy. Setup saves that result on this machine. Running setup again prints `This machine is already in the flock. To leave it: flockadoo flock leave` and does not ask for a code.
 
 You need a new code when:
 
@@ -96,6 +96,47 @@ If the engine is not running, the client prints the command again. It does not s
 Your engine starting does not mean the flock is live. The owner waits until vLLM on the master prints `Application startup complete.`, `/v1/models` lists a model, and the next health sync lands. See [Wait for the flock to come live](team-flocks.md#wait-for-the-flock-to-come-live).
 
 The long wait you may see during setup (up to **2 hours**) is the model download. It is not the 60 minute start window.
+
+## Leave a flock
+
+You can take your machine out of a flock at any time. You do not need the owner.
+
+1. Stop the client (`Ctrl-C`, or stop its service).
+2. On the worker machine, run:
+
+    ```bash
+    flockadoo flock leave
+    ```
+
+    Enter your password when sudo asks. Winglink needs root to stop.
+
+The command:
+
+- tells Flockadoo this machine has left. The flock's **Nodes** page no longer lists it, and it stops earning from that flock.
+- removes the flock's settings from `~/.config/flockadoo/config.yaml`: the node token, the flock role, the saved engine command and the spent join code.
+- logs this machine out of the private network and stops `winglinkd`.
+
+It then prints:
+
+```text
+This machine has left the flock.
+If the flock's vLLM is still running here, stop it: pkill -f 'vllm serve'
+To serve on your own, run: flockadoo setup --api-key <your provider API key>
+```
+
+Stop the flock's vLLM on this machine if it is still running. It uses the GPU and is no use outside the flock.
+
+If Flockadoo cannot be reached, nothing changes on your machine. Run the command again later. If the owner already removed you, the command still cleans up your machine.
+
+To serve on your own afterwards, run setup with your own provider API key:
+
+```bash
+flockadoo setup --api-key "<your provider API key>"
+```
+
+To join again later, [ask to join](#ask-to-join) and paste the new join code into setup.
+
+`flockadoo flock leave` is for workers. On the master it refuses. To stop a flock you own, [delete it](deleting-flocks.md). The owner can also remove a worker with **Remove** on **Nodes**. See [Inviting nodes](inviting-nodes.md).
 
 ## Related
 

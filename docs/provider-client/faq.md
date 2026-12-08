@@ -225,9 +225,13 @@ sudo /usr/local/libexec/flockadoo/winglink logout
 flockadoo setup --api-key "…"
 ```
 
+### How do I leave a flock?
+
+On the worker machine, stop the client, then run `flockadoo flock leave`. It tells Flockadoo, removes the flock settings from the config and stops Winglink. Then run `flockadoo setup --api-key "<your provider API key>"` to serve on your own. See [Leave a flock](../provider/joining-a-flock.md#leave-a-flock).
+
 ### "the owner removed this machine from the flock"
 
-The owner clicked **Remove** on **Nodes**. Run `flockadoo setup` and paste a new join code. See [Joining a flock](../provider/joining-a-flock.md).
+The owner clicked **Remove** on **Nodes**. To join again, run `flockadoo setup --api-key "join-…"` with a new join code. To stop being a worker, run `flockadoo flock leave` to clean up this machine. See [Joining a flock](../provider/joining-a-flock.md).
 
 ### How do I delete a flock from my account?
 
