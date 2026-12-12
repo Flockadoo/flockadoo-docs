@@ -67,7 +67,7 @@
         },
         "/api/models/approved-builds": {
             "get": {
-                "description": "Public allowlist of approved model aliases and HuggingFace locations. No digests, fingerprints, or manifests.",
+                "description": "Public allowlist of approved model aliases and HuggingFace locations. No digests, fingerprints, or manifests. A chat model without an active answer key is listed only when the request carries a trusted provider's credential (its API key, a flock join code or node token); any other credential, or none, gets the public list.",
                 "tags": [
                     "Models"
                 ],
@@ -77,6 +77,14 @@
                         "description": "Filter by service_type (empty, vllm, or llama_cpp)",
                         "name": "service_type",
                         "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "Bearer: a provider's credential (optional)",
+                        "name": "Authorization",
+                        "in": "header",
                         "schema": {
                             "type": "string"
                         }
