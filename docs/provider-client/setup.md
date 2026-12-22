@@ -51,9 +51,9 @@ vLLM and vLLM Metal set **provider_type** to `vllm`. llama.cpp sets it to `llama
 
 vLLM and vLLM Metal need release **0.30.0** or newer. Setup reads the release that is installed. If it is older, setup says **Flockadoo needs vLLM 0.30.0 or newer** and asks to reinstall the current release. `--yes` accepts. If you say no, setup turns **auto_start** off and the client does not serve through that release.
 
-llama.cpp needs build **b13501** or newer, and setup offers to replace an older one the same way. A llama.cpp you built from a shallow clone (`git clone --depth 1`) reports build **b1** whatever release it is, so the client cannot check it and accepts it. Build b13501 or newer.
+llama.cpp needs build **b13501** or newer, and setup offers to replace an older one the same way. Stop the old llama.cpp first, because it keeps running when the client exits. A llama.cpp you built from a shallow clone (`git clone --depth 1`) reports a very low build number, such as **b1**, whatever release it is, so the client cannot check it and accepts it. Build b13501 or newer.
 
-If you start an older engine yourself, the client prints a warning when it starts, offers no models to Flockadoo, and refuses requests until you upgrade. Run `flockadoo setup` to install a supported release.
+If you start an older engine yourself, the client prints a warning when it starts, offers no models to Flockadoo, and refuses requests until you upgrade. Stop that engine, then run `flockadoo setup` to install a supported release.
 
 The download runs before the engine starts and shows its progress. A 20 to 60 GB model can take a while. Loading the model can also take a few minutes; setup waits up to **2 hours** for the engine. If it is still not up, check `engine.log` under the [log directory](configuration.md#log-files) and re-run setup or start the client after it is up.
 
