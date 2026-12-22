@@ -44,7 +44,7 @@ If you pick **Team Flock**, those machines share a private network. Only create 
 
 The engine depends on your operating system. You do not install it in this step.
 
-- **Linux:** vLLM. You need an NVIDIA GPU.
+- **Linux:** vLLM or llama.cpp. You need an NVIDIA GPU.
 - **macOS:** vLLM Metal. Apple Silicon only. Intel Macs are not supported. The client [setup wizard](../provider-client/setup.md) on a Mac also offers llama.cpp. See [Setup: macOS](../provider-client/setup-mac.md).
 - **Windows:** llama.cpp. It does not serve every catalog model. Encoder and embedding models such as `baai/bge-m3` stay off Windows.
 

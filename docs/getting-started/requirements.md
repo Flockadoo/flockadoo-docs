@@ -2,7 +2,7 @@
 
 The Flockadoo Provider Client does **not** run models itself. It sits next to an LLM server and forwards inference requests to it.
 
-The [setup wizard](../provider-client/setup.md) installs that LLM server and an approved model. You still need the right hardware (especially an NVIDIA GPU for vLLM and llama.cpp on Windows). If nothing is listening on the configured URL and auto-start is off, the client cannot serve traffic.
+The [setup wizard](../provider-client/setup.md) installs that LLM server and an approved model. You still need the right hardware (especially an NVIDIA GPU for vLLM, and for llama.cpp on Linux and Windows). If nothing is listening on the configured URL and auto-start is off, the client cannot serve traffic.
 
 ## LLM software
 
@@ -10,7 +10,7 @@ The wizard installs one engine for this machine:
 
 | Platform | Engine |
 | --- | --- |
-| **Linux** | vLLM (needs an NVIDIA GPU). Team Flocks use this path only. |
+| **Linux** | vLLM or llama.cpp (both need an NVIDIA GPU). Team Flocks use vLLM only. |
 | **macOS** (Apple Silicon) | vLLM Metal or llama.cpp |
 | **Windows** (64-bit) | llama.cpp |
 
@@ -32,13 +32,13 @@ Approved builds are BF16 7B-class weights (~14 GB on disk).
 | **macOS** | Apple Silicon with at least **48 GB** of unified memory. Intel Macs are not supported. The client reports basic GPU info. Utilization is not reported. A request in flight still marks the client busy. On Linux, the health report also marks the GPU busy above **20%** utilization. See [How it works](../provider-client/how-it-works.md). |
 | **Disk** | **100 GB+** free is a practical starting point for model weights. |
 
-vLLM and Windows llama.cpp expect a CUDA-capable NVIDIA GPU. The wizard will not offer them if `nvidia-smi` is missing.
+vLLM, and llama.cpp on Linux and Windows, expect a CUDA-capable NVIDIA GPU. The wizard will not offer them if `nvidia-smi` is missing.
 
 ## Platforms the client runs on
 
 | Platform | GPU monitoring | Typical LLM backend |
 | --- | --- | --- |
-| **Linux + NVIDIA** | Full via `nvidia-smi` | vLLM |
+| **Linux + NVIDIA** | Full via `nvidia-smi` | vLLM or llama.cpp |
 | **macOS** (Apple Silicon) | Basic via `system_profiler` | vLLM Metal or llama.cpp |
 | **Windows amd64** | `nvidia-smi` when the NVIDIA driver is installed | llama.cpp |
 

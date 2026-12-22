@@ -14,7 +14,7 @@ A lightweight service that runs next to a local LLM engine (vLLM, vLLM Metal, or
 
 ### What platforms are supported?
 
-- **Linux with NVIDIA GPU:** At least **32 GB** of system memory and **24 GB** of VRAM. vLLM. The health report includes utilization. See [Setup: Linux](setup-linux.md).
+- **Linux with NVIDIA GPU:** At least **32 GB** of system memory and **24 GB** of VRAM. vLLM or llama.cpp. The health report includes utilization. See [Setup: Linux](setup-linux.md).
 - **macOS with Apple Silicon:** At least **48 GB** of unified memory for approved vLLM Metal models. The wizard also offers llama.cpp. Intel Macs are not supported. Basic GPU info (model, core count). Utilization is not reported. A request in flight still marks the client busy. See [Setup: macOS](setup-mac.md).
 - **Windows amd64:** **32 GB** of RAM plus a **fixed 64 GB page file** (or **64 GB** of RAM), and an NVIDIA GPU with **24 GB** of VRAM. llama.cpp only. It only lists catalog rows tagged `llama_cpp`. Encoder and embedding models such as `baai/bge-m3` stay off Windows. GPU monitoring via `nvidia-smi` when the NVIDIA driver is installed. See [Setup: Windows](setup-windows.md).
 

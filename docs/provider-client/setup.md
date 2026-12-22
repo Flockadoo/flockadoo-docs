@@ -2,7 +2,7 @@
 
 The install script places the binary, then runs **`flockadoo setup`**. That wizard is how you pick an engine, install it if it is missing, choose an [approved model](approved-models.md) that fits this machine, and write `~/.config/flockadoo/config.yaml`.
 
-You do **not** install vLLM, vLLM Metal, or llama.cpp by hand. The wizard does that, downloads the model at its approved commit, then can start the engine.
+You do **not** need to install vLLM, vLLM Metal, or llama.cpp by hand. The wizard does that, downloads the model at its approved commit, then can start the engine.
 
 Re-run anytime you want to change engine, model, or API key:
 
@@ -17,7 +17,7 @@ If you have not installed the client yet, start with [Installation](../getting-s
 ## What the wizard asks
 
 1. **Provider API key or join code** — the prompt label. The key is on **My Flocks** → **Settings**. Required. See [Sign up and create a flock](../getting-started/signup.md). A **join code** (`join-…`) goes in this same field. Setup then joins that Team Flock as a worker and does not ask you to pick an engine or a model. See [Joining a flock](../provider/joining-a-flock.md).
-2. **Inference engine** — vLLM on Linux, vLLM Metal or llama.cpp on Apple Silicon, or llama.cpp on Windows.
+2. **Inference engine** — vLLM or llama.cpp on Linux, vLLM Metal or llama.cpp on Apple Silicon, or llama.cpp on Windows.
 3. **Install if missing** — if the engine is not on the machine, the wizard offers to install it. On Linux, a GPU with compute capability **10.0** or higher (Blackwell, including RTX 50-series) also downloads FlashInfer kernels during the vLLM install. See [Setup: Linux](setup-linux.md).
 4. **Model** — fetches the approved catalog, **keeps only rows tagged for this engine** (`engines`), scores the rest against this GPU or unified memory, and lists rows that should fit (`runs_well`, `fits`, `tight`). Pick a number from the table. Windows only shows builds that include `llama_cpp`. See [Approved model builds](approved-models.md).
 5. **Start now** — downloads the model at its approved commit, with progress and a disk-space check, then starts the engine on it and waits until it is healthy. If you say no, download it later with `flockadoo model download`. See [Downloading models](downloading-models.md).
@@ -37,7 +37,7 @@ It then writes config (`engine`, `provider_type`, `llm_url`, `model`, `auto_star
 
 | OS | Engine | Default URL |
 | --- | --- | --- |
-| **Linux** | vLLM (needs `nvidia-smi`) | `http://127.0.0.1:8000` |
+| **Linux** | vLLM, or llama.cpp (both need `nvidia-smi`) | `http://127.0.0.1:8000` or `:8081` |
 | **macOS** (Apple Silicon) | vLLM Metal, or llama.cpp | `http://127.0.0.1:8000` or `:8081` |
 | **Windows** (64-bit) | llama.cpp (needs `nvidia-smi`) | `http://127.0.0.1:8081` |
 
@@ -51,7 +51,9 @@ vLLM and vLLM Metal set **provider_type** to `vllm`. llama.cpp sets it to `llama
 
 vLLM and vLLM Metal need release **0.30.0** or newer. Setup reads the release that is installed. If it is older, setup says **Flockadoo needs vLLM 0.30.0 or newer** and asks to reinstall the current release. `--yes` accepts. If you say no, setup turns **auto_start** off and the client does not serve through that release.
 
-If you start an older vLLM yourself, the client prints a warning when it starts, offers no models to Flockadoo, and refuses requests until you upgrade. Run `flockadoo setup` to install a supported release. llama.cpp has no minimum.
+llama.cpp needs build **b13501** or newer, and setup offers to replace an older one the same way. Stop the old llama.cpp first, because it keeps running when the client exits. A llama.cpp you built from a shallow clone (`git clone --depth 1`) reports a very low build number, such as **b1**, whatever release it is, so the client cannot check it and accepts it. Build b13501 or newer.
+
+If you start an older engine yourself, the client prints a warning when it starts, offers no models to Flockadoo, and refuses requests until you upgrade. Stop that engine, then run `flockadoo setup` to install a supported release.
 
 The download runs before the engine starts and shows its progress. A 20 to 60 GB model can take a while. Loading the model can also take a few minutes; setup waits up to **2 hours** for the engine. If it is still not up, check `engine.log` under the [log directory](configuration.md#log-files) and re-run setup or start the client after it is up.
 
