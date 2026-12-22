@@ -11,7 +11,7 @@ Use this guide when you run the provider client natively on Linux with an NVIDIA
    curl -fsSL https://raw.githubusercontent.com/flockadoo/flockadoo/main/scripts/install.sh | bash
    ```
 
-The [setup wizard](setup.md) installs **vLLM** if it is missing, offers to replace a release older than **0.30.0** (see [Supported engine versions](setup.md#supported-engine-versions)), and shows which models fit this GPU. Re-run anytime:
+The [setup wizard](setup.md) offers **vLLM** (the default) or **llama.cpp**. It installs the one you pick if it is missing, offers to replace a release that is too old (see [Supported engine versions](setup.md#supported-engine-versions)), and shows which models fit this GPU. Re-run anytime:
 
 ```bash
 flockadoo setup
@@ -29,9 +29,39 @@ Default config: `~/.config/flockadoo/config.yaml`. Logs: `~/.local/state/flockad
 
 - At least **32 GB** of system memory.
 - At least **24 GB** of VRAM (for example RTX 3090 or RTX 4090).
-- Install the [NVIDIA driver](https://www.nvidia.com/drivers) so `nvidia-smi` is on `PATH`. The wizard will not offer vLLM if `nvidia-smi` is missing.
+- Install the [NVIDIA driver](https://www.nvidia.com/drivers) so `nvidia-smi` is on `PATH`. The wizard will not offer vLLM or llama.cpp if `nvidia-smi` is missing.
 - The client uses `nvidia-smi` for GPU name, VRAM, and utilization in the health report. Utilization above **20%** sets the GPU busy flag in that report. A new request is rejected when an inference slot is full. See [How it works](how-it-works.md).
 - The install script does not install the driver.
+
+## llama.cpp
+
+vLLM serves several requests at once and is the better choice for most Linux machines. Pick llama.cpp for a model that has a llama.cpp (GGUF) build and suits a single GPU.
+
+The wizard downloads llama.cpp's CUDA build into `~/.local/share/flockadoo/llama.cpp` (about 850 MB) and serves on `http://127.0.0.1:8081`. The CUDA libraries come with it, so you do not install a CUDA toolkit. You need:
+
+- NVIDIA driver **570** or newer on x64, **580** or newer on arm64 (for example a DGX Spark).
+- glibc **2.38** or newer, which Ubuntu 24.04 has and Ubuntu 22.04 does not. Check yours with `getconf GNU_LIBC_VERSION`. On an older system, setup stops before the download; build llama.cpp yourself instead.
+
+### Build llama.cpp yourself
+
+Use this on an older Linux, or if you prefer your own build. You need the CUDA toolkit, CMake and a C++ compiler. Build release **b13501** or newer:
+
+```bash
+git clone --depth 1 --branch b13501 https://github.com/ggml-org/llama.cpp
+cd llama.cpp
+cmake -B build -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j --target llama-server
+```
+
+Then put `build/bin/llama-server` on your `PATH`, or set both of these in `config.yaml`:
+
+```yaml
+provider:
+  engine: "llama_cpp"
+  engine_bin: "/home/you/llama.cpp/build/bin/llama-server"
+```
+
+Run `flockadoo setup` and pick llama.cpp. It uses your build and does not download one. A build that setup installed earlier in `~/.local/share/flockadoo/llama.cpp` is used before one on the `PATH`.
 
 ## Blackwell GPUs
 

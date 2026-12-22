@@ -6,7 +6,7 @@ The command detects local hardware and scores each approved build. It does **not
 
 It reads the public approved-model catalog from `https://core.flockadoo.ai` by default. It does not read your provider configuration file unless you explicitly pass a different URL with `--catalog-url`.
 
-On Windows, `compatibility` lists `llama_cpp` builds. On macOS the default is **`vllm-metal`**. Pass `--engine llama_cpp` to score the llama.cpp rows instead. Untagged vLLM rows are not offered on Windows. See [Approved model builds](approved-models.md).
+On Windows, `compatibility` lists `llama_cpp` builds. On Linux the default is **`vllm`** and on macOS **`vllm-metal`**. On either, pass `--engine llama_cpp` to score the llama.cpp rows instead. Untagged vLLM rows are not offered on Windows. See [Approved model builds](approved-models.md).
 
 ## Requirements
 
